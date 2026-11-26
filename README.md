@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| 🌐 **Demo** | _Agregar la URL de Vercel después del despliegue_ |
+| 🌐 **Demo** | https://noelcondori-cloud.github.io/teatro-ucb/ |
 | 📦 **Repositorio** | https://github.com/ArianaBeltran/Tecno-Web1-Teatro |
 | 🧑‍🏫 **Docente** | Ing. M.Sc. Miguel Angel Pacheco Arteaga |
 
@@ -69,7 +69,7 @@ Estética exigida por el pliego: fondo nocturno `#121212`, telón borgoña `#800
 | Persistencia | `localStorage` (reservas, sesión, selección, reseñas, inscripciones, caché) |
 | Estilos | CSS3 modular con Custom Properties, Flexbox, Grid y Media Queries (mobile-first) |
 | Seguridad local | Web Crypto API (PBKDF2-SHA-256) para las contraseñas de demostración |
-| Despliegue | Vercel (también compatible con Netlify) |
+| Despliegue | **GitHub Pages** con GitHub Actions |
 
 ## 3. Arquitectura
 
@@ -77,7 +77,7 @@ Estética exigida por el pliego: fondo nocturno `#121212`, telón borgoña `#800
 Tecno-Web1-Teatro/
 ├── index.html                 # Punto de entrada HTML (Vite)
 ├── vite.config.js
-├── vercel.json                # Reescrituras SPA para Vercel
+├── .github/workflows/         # Publicación automática en GitHub Pages
 ├── .env.example               # Variables de entorno de la API
 ├── public/                    # Archivos estáticos (imágenes, videos, favicon)
 ├── supabase/                  # schema.sql y script para reprogramar funciones
@@ -218,17 +218,16 @@ npm run dev               # http://localhost:5173
 | `npm run build` | Compilación optimizada en `dist/` |
 | `npm run preview` | Sirve `dist/` para probar la versión de producción |
 
-## 10. Despliegue en la nube
+## 10. Despliegue en la nube (GitHub Pages)
 
-**Vercel (recomendado):**
+El workflow `.github/workflows/deploy.yml` compila y publica la app en **GitHub Pages** en cada `git push` a `main`:
 
-1. Entrar a [vercel.com](https://vercel.com) con la cuenta de GitHub → **Add New → Project** → importar `Tecno-Web1-Teatro`.
-2. Vercel detecta **Vite** automáticamente (build `npm run build`, salida `dist`).
-3. En **Environment Variables** agregar `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` (valores de `.env.example`).
-4. **Deploy**. `vercel.json` redirige todas las rutas a `index.html`, de modo que recargar `/cartelera/hamlet` no da 404.
-5. Copiar la URL pública en la sección **Demo** de este README.
+1. **Settings → Pages → Source:** *GitHub Actions*.
+2. **Settings → Secrets and variables → Actions → Variables:** las mismas variables del `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_EMAILJS_*`, `VITE_ADMIN_EMAIL`).
+3. El workflow compila con `BASE_PATH=/teatro-ucb/` (la app vive en una subcarpeta) y copia `index.html` como `404.html`, de modo que recargar `/cartelera/hamlet` o abrir el enlace de un correo no da 404.
+4. En Supabase → *Authentication → URL Configuration* agregar la URL pública como *Site URL* y en *Redirect URLs*.
 
-Cada `git push` a `main` vuelve a desplegar la app automáticamente. Para Netlify, el archivo `public/_redirects` cumple la misma función.
+Detalle paso a paso: [GUIA-CONFIGURACION.md](GUIA-CONFIGURACION.md#6-publicar-en-github-pages-gratis).
 
 **Base de datos:** si las funciones de Supabase ya pasaron, ejecutar `supabase/actualizar-funciones.sql` en el SQL Editor de Supabase para programar los próximos fines de semana.
 

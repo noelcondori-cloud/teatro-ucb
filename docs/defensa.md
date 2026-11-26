@@ -2,7 +2,7 @@
 
 Estructura según la ficha de evaluación de la Unidad III. Antes de empezar:
 
-- [ ] Abrir la URL de Vercel en el celular o con DevTools en modo 360 px.
+- [ ] Abrir la URL de GitHub Pages en el celular o con DevTools en modo 360 px.
 - [ ] Borrar el localStorage del sitio (DevTools → Application → Storage → *Clear site data*) para mostrar el flujo completo desde cero.
 - [ ] Si las funciones de Supabase ya pasaron, ejecutar `supabase/actualizar-funciones.sql`.
 - [ ] Tener VS Code abierto en el proyecto con los archivos de la sección 3.
@@ -70,8 +70,8 @@ Con `fetch` y `async/await` en `apiClient.js`. `useFetch` ejecuta la petición e
 - **En la URL** (`useSearchParams`): filtros y obra/función elegidas.
 - **Persistente** (`useLocalStorage`): reservas, sesión, selección, reseñas, inscripciones y caché.
 
-**¿Por qué `BrowserRouter` necesita `vercel.json`?**
-En una SPA solo existe `index.html`. Si el usuario recarga `/cartelera/hamlet`, el servidor buscaría ese archivo y daría 404. La regla de *rewrite* devuelve `index.html` para cualquier ruta y React Router dibuja la vista correcta.
+**¿Por qué el workflow copia `index.html` como `404.html`?**
+En una SPA solo existe `index.html`. Si el usuario recarga `/cartelera/hamlet`, GitHub Pages buscaría ese archivo y daría 404. Como Pages muestra `404.html` cuando no encuentra una ruta, al ser una copia de `index.html` carga la app y React Router dibuja la vista correcta. Además, la app se compila con `base: /teatro-ucb/` y `BrowserRouter basename` porque vive en una subcarpeta.
 
 **¿Por qué no `useEffect` + `fetch` dentro de cada página?**
 Para no repetir la misma petición en cuatro páginas. `ObrasProvider` carga una vez y comparte el resultado por contexto.

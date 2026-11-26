@@ -42,10 +42,10 @@ El archivo `.env` ya existe en la carpeta (es una copia de `.env.example`). Solo
 
 **Authentication → URL Configuration**:
 
-- **Site URL**: `http://localhost:5173` (cuando publiques en Vercel, cámbiala por tu URL de Vercel).
+- **Site URL**: `http://localhost:5173` (cuando publiques en GitHub Pages, cámbiala por esa dirección; ver paso 6).
 - **Redirect URLs** → *Add URL*:
   - `http://localhost:5173/**`
-  - `https://TU-PROYECTO.vercel.app/**` (cuando lo tengas)
+  - `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/**` (cuando publiques)
 
 ### 1.2 Confirmación de cuenta por correo
 
@@ -198,4 +198,4 @@ El proyecto ya trae el archivo `.github/workflows/deploy.yml`: cada vez que hace
 | No llegan los correos de compra | Ve a **Panel → Correo y sistema**: los 4 puntos deben estar en verde. Revisa que la plantilla de EmailJS tenga `{{to_email}}` en *To Email*. |
 | Error al subir imágenes | Vuelve a ejecutar `schema.sql`: crea el bucket `media` y sus permisos. Tu usuario debe ser admin. |
 | Las funciones ya pasaron | Ejecuta `supabase/actualizar-funciones.sql` o agrega funciones desde **Panel → Obras → Funciones**. |
-| El enlace del correo abre `localhost` en el celular | Cambia `VITE_SITE_URL` y la *Site URL* de Supabase por tu URL de Vercel. |
+| El enlace del correo abre `localhost` en el celular | Cambia `VITE_SITE_URL` y la *Site URL* de Supabase por tu URL de GitHub Pages. |
