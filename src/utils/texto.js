@@ -34,3 +34,20 @@ export function rutaPublica(ruta) {
   if (!ruta || !ruta.startsWith('/') || ruta.startsWith('//')) return ruta;
   return `${import.meta.env.BASE_URL}${ruta.slice(1)}`;
 }
+
+/**
+ * Versiones livianas de las imágenes incluidas en /public/media (WebP y tamaño
+ * reducido). Para imágenes subidas por el admin (Supabase Storage) devuelve null
+ * y se usa la imagen original.
+ *   variantesMedia('/media/hamlet-poster.jpg') → { webp, webpSm, jpgSm }
+ */
+export function variantesMedia(url) {
+  const coincide = url?.match(/^(.*\/media\/[a-z0-9-]+)-(poster|banner)\.jpg$/);
+  if (!coincide) return null;
+  const [, base, tipo] = coincide;
+  return {
+    webp: `${base}-${tipo}.webp`,
+    webpSm: `${base}-${tipo}-sm.webp`,
+    jpgSm: tipo === 'poster' ? `${base}-poster-sm.jpg` : null,
+  };
+}

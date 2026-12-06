@@ -2,21 +2,36 @@ import { Link } from 'react-router-dom';
 import { ZONA_HORARIA } from '../../config/constants.js';
 import { PRECIO_DESDE } from '../../utils/butacas.js';
 import { fechaCorta, proximaFuncion } from '../../utils/fechas.js';
-import { capitalizar } from '../../utils/texto.js';
+import { capitalizar, variantesMedia } from '../../utils/texto.js';
 
 const dia = new Intl.DateTimeFormat('es-BO', { timeZone: ZONA_HORARIA, day: '2-digit' });
+// Ancho con que se muestra el póster: 2 columnas en móvil, ~240 px en PC.
+const TAMANOS = '(max-width: 600px) 50vw, 240px';
+
 const mes = new Intl.DateTimeFormat('es-BO', { timeZone: ZONA_HORARIA, month: 'short' });
 
 /** Tarjeta de evento estilo boletería: póster, fecha, lugar, precio y botón Comprar. */
 export default function EventoCard({ obra }) {
   const proxima = proximaFuncion(obra.funciones);
   const enlace = `/cartelera/${obra.slug}`;
+  const variantes = variantesMedia(obra.poster);
 
   return (
     <article className={`evento${proxima ? '' : ' is-finalizado'}`}>
-      <Link to={enlace} className="evento__imagen" aria-label={`Ver ${obra.nombre}`}>
+      <Link to={enlace} className="evento__imagen">
         {obra.poster ? (
-          <img src={obra.poster} alt={`Póster de ${obra.nombre}`} loading="lazy" width="400" height="600" />
+          <picture>
+            {variantes && <source type="image/webp" srcSet={`${variantes.webpSm} 400w, ${variantes.webp} 800w`} sizes={TAMANOS} />}
+            <img
+              src={variantes?.jpgSm ?? obra.poster}
+              srcSet={variantes ? `${variantes.jpgSm} 400w, ${obra.poster} 800w` : undefined}
+              sizes={variantes ? TAMANOS : undefined}
+              alt={`Póster de ${obra.nombre}`}
+              loading="lazy"
+              width="400"
+              height="600"
+            />
+          </picture>
         ) : (
           <span className="evento__sin-imagen" aria-hidden="true">🎭</span>
         )}

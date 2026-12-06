@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PRECIO_DESDE } from '../../utils/butacas.js';
 import { fechaLarga, proximaFuncion } from '../../utils/fechas.js';
-import { capitalizar } from '../../utils/texto.js';
+import { capitalizar, variantesMedia } from '../../utils/texto.js';
 
 const INTERVALO_MS = 6000;
 const reducirMovimiento = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -60,10 +60,20 @@ export default function Carrusel({ obras }) {
               aria-hidden={i !== indice}
             >
               <picture>
-                {obra.banner?.endsWith('.jpg') && obra.banner.includes('/media/') && !obra.banner.includes('supabase') && (
-                  <source srcSet={obra.banner.replace('.jpg', '.webp')} type="image/webp" />
+                {variantesMedia(obra.banner) && (
+                  <>
+                    <source media="(max-width: 767px)" srcSet={variantesMedia(obra.banner).webpSm} type="image/webp" />
+                    <source srcSet={variantesMedia(obra.banner).webp} type="image/webp" />
+                  </>
                 )}
-                <img src={obra.banner ?? obra.poster} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+                <img
+                  src={obra.banner ?? obra.poster}
+                  alt=""
+                  width="1600"
+                  height="640"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : 'auto'}
+                />
               </picture>
               <div className="carrusel__info container">
                 <p className="carrusel__etiqueta">

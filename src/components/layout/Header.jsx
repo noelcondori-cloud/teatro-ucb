@@ -45,7 +45,7 @@ export default function Header() {
   return (
     <header className={`site-header${oculto ? ' is-hidden' : ''}`}>
       <div className="container cabecera-barra">
-        <Link to="/" className="marca" aria-label="Teatro UCB, ir al inicio">
+        <Link to="/" className="marca">
           <span className="marca__icono" aria-hidden="true">✦</span>
           <span className="marca__texto">
             Teatro UCB<small>Boletería en línea</small>
@@ -117,7 +117,8 @@ export default function Header() {
         </nav>
       </div>
 
-      {generos.length > 0 && !pathname.startsWith('/admin') && (
+      {/* La barra se dibuja siempre (aunque la cartelera aún cargue) para que el contenido no salte (CLS). */}
+      {!pathname.startsWith('/admin') && (
         <nav className="categorias" aria-label="Categorías">
           <div className="container categorias__lista">
             <Link to="/cartelera" className={pathname === '/cartelera' && !generoActivo ? 'is-active' : undefined}>

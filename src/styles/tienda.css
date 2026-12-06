@@ -242,6 +242,7 @@
 }
 
 .categorias {
+  min-height: 38px;
   background: #181414;
   border-top: 1px solid rgba(212, 175, 55, 0.15);
 }
@@ -334,8 +335,7 @@
 }
 
 .carrusel--cargando {
-  aspect-ratio: 5 / 2;
-  min-height: 360px;
+  min-height: 420px;
   background: linear-gradient(90deg, #151515, #222, #151515);
   background-size: 200% 100%;
   animation: brillo 1.4s infinite linear;
@@ -455,23 +455,42 @@
   transform: translateX(-50%);
 }
 
+.carrusel__puntos {
+  gap: 0.15rem;
+}
+
+/* Área táctil de 24 px (WCAG 2.5.8); el punto visible se dibuja con ::before. */
 .carrusel__puntos button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.carrusel__puntos button::before {
+  content: '';
   width: 10px;
   height: 10px;
-  padding: 0;
   background: rgba(255, 255, 255, 0.4);
-  border: 0;
   border-radius: 999px;
-  cursor: pointer;
   transition: width 0.3s, background 0.3s;
 }
 
 .carrusel__puntos button.is-active {
+  width: 34px;
+}
+
+.carrusel__puntos button.is-active::before {
   width: 28px;
   background: var(--gold);
 }
 
 @media (min-width: 768px) {
+  .carrusel--cargando,
   .carrusel__slide,
   .carrusel__info {
     min-height: clamp(420px, 40vw, 540px);
@@ -874,6 +893,10 @@
 .promo-talleres p {
   margin-bottom: 1rem;
   color: #e5dccb;
+}
+
+.promo-talleres .carrusel__etiqueta {
+  color: #1a1208;
 }
 
 .promo-talleres__lista {
